@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Roboto', sans-serif; }
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-image: url(https://images.unsplash.com/photo-1503455637927-730bce8583c0?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .login-container {
+      background: rgba(255, 255, 255, 0.13);
+      backdrop-filter: blur(50px);
+      padding: 40px 30px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      width: 350px;
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 25px;
+      color: #222;
+    }
+    .input-field {
+      width: 100%;
+      padding: 12px 15px;
+      margin: 10px 0;
+      border: 1px solid #151515;
+      border-radius: 6px;
+      outline: none;
+      transition: 0.3s;
+    }
+    .input-field:focus {
+      border-color: #2575fc;
+      box-shadow: 0 0 5px rgba(37,117,252,0.5);
+    }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .login-btn {
+      background: linear-gradient(135deg, #2575fc, #6a11cb);
+      color: #fff;
+    }
+    .login-btn:hover { opacity: 0.9; }
+
+    .signup-btn {
+      background: #fff;
+      border: 1px solid #2575fc;
+      color: #2575fc;
+    }
+    .signup-btn:hover {
+      background: #2575fc;
+      color: #fff;
+    }
+
+    .google-btn {
+      background: #fff;
+      border: 1px solid #ddd;
+      color: #444;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .google-btn img {
+      width: 20px;
+      height: 20px;
+    }
+    .google-btn:hover {
+      background: #f5f5f5;
+    }
+
+    .extra {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+    .extra a {
+      color: #2575fc;
+      text-decoration: none;
+    }
+    .error {
+      color: red;
+      font-size: 13px;
+      margin-top: 5px;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    <h2>Login</h2>
+    <input type="text" id="email" class="input-field" placeholder="Email">
+    <div id="email-error" class="error"></div>
+    <input type="password" id="password" class="input-field" placeholder="Password">
+    <div id="password-error" class="error"></div>
+
+    <button class="btn login-btn" onclick="login()">Login</button>
+    <button class="btn signup-btn" onclick="window.location.href='sign-up.html'">Sign Up</button>
+
+    <button class="btn google-btn">
+      <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google logo">
+      Login with Google
+    </button>
+
+    <div class="extra">
+      <a href="forgot.html">Forgot Password?</a>
+    </div>
+  </div>
+
+  <script>
+    function login() {
+      let email = document.getElementById('email').value.trim();
+      let password = document.getElementById('password').value.trim();
+      let valid = true;
+
+      document.getElementById('email-error').innerText = '';
+      document.getElementById('password-error').innerText = '';
+
+      if(email === '') {
+        document.getElementById('email-error').innerText = 'Email is required';
+        valid = false;
+      } else if(!validateEmail(email)) {
+        document.getElementById('email-error').innerText = 'Invalid email format';
+        valid = false;
+      }
+
+      if(password === '') {
+        document.getElementById('password-error').innerText = 'Password is required';
+        valid = false;
+      }
+
+      if(valid) {
+        alert('Login Successful!');
+        // Backend integration yaha hoga
+      }
+    }
+
+    function validateEmail(email) {
+      const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return re.test(email.toLowerCase());
+    }
+  </script>
+
+</body>
+</html>
